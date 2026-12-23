@@ -170,7 +170,7 @@
       <div class="bt-nav"><button type="button" aria-label="Storia precedente">←</button><button type="button" aria-label="Storia successiva">→</button></div>
     </div>
     <div class="bt-row" tabindex="0" aria-label="Testimonianze video"></div>
-    <p class="bt-note">Anteprima grafica · Titoli di esempio e copertine provvisorie. Video da collegare.</p>
+    <p class="bt-note">Anteprima grafica · La storia di Ciccio è disponibile. Le altre quattro schede sono esempi.</p>
     <dialog><button type="button" aria-label="Chiudi anteprima">×</button><h3></h3><p>Qui potrai guardare la testimonianza senza uscire dalla pagina.</p></dialog>
   </div>
 </section>
@@ -199,6 +199,12 @@
 #storie-team dialog{margin:auto;border:0;border-radius:20px;padding:28px;max-width:min(420px,90vw);color:var(--deep)}
 #storie-team dialog button{display:block;margin:0 0 15px auto}
 #storie-team dialog p{margin-top:12px;line-height:1.5}
+#storie-team .bt-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+#storie-team .bt-cover i{z-index:3}
+#storie-team dialog:has(iframe){width:min(90vw,800px);max-width:96vw;padding:16px}
+#storie-team dialog:has(iframe) button{float:right;margin:0}
+#storie-team dialog:has(iframe) h3{line-height:42px;margin-bottom:12px}
+#storie-team dialog iframe{display:block;width:100%;height:min(68dvh,600px);border:0;background:#000;border-radius:10px}
 #storie-team dialog::backdrop{background:#10271fcc}
 @media(max-width:850px){#storie-team .bt-row button{flex-basis:43%}}
 @media(max-width:560px){#storie-team .bt-row button{flex-basis:76%}#storie-team .bt-nav{gap:4px}#storie-team .bt-nav button{width:36px;height:36px}}
@@ -210,19 +216,35 @@
  const root=document.getElementById('storie-team'), row=root.querySelector('.bt-row'), modal=root.querySelector('dialog');
  const [prev,next]=root.querySelectorAll('.bt-nav button');
  const stories=[
- ['Come mi organizzo dopo il lavoro','#abc8b6','#47745e'],
+ ['Ciccio · Ex calciatore','#abc8b6','#47745e','18488rZgBsAf7SG5ORcZZ8J19j8cBZvlg'],
  ['Il mio primo incontro con un cliente','#e4cbb1','#97694f'],
  ['Come concilio attività e famiglia','#bacfd7','#476878'],
  ['Chi mi ha aiutato all’inizio','#d8d6ac','#858451'],
  ['Cosa avrei voluto sapere prima','#dabbb2','#91685f']];
- for(const [title,tone,shade] of stories){
+ for(const [title,tone,shade,videoId] of stories){
  const btn=document.createElement('button');btn.type='button';
  btn.style.setProperty('--tone',tone);btn.style.setProperty('--shade',shade);
  btn.innerHTML='<span class="bt-cover" aria-hidden="true"><i></i></span><b></b>';
  btn.querySelector('b').textContent=title;
- btn.onclick=()=>{modal.querySelector('h3').textContent=title;modal.showModal()};
+ if(videoId){
+ const cover=new Image();cover.alt='';cover.referrerPolicy='no-referrer';
+ cover.onload=()=>btn.querySelector('.bt-cover').prepend(cover);
+ cover.src='https://lh3.googleusercontent.com/d/'+videoId+'=w720';
+ }
+ btn.onclick=()=>{
+ modal.querySelector('h3').textContent=title;
+ modal.querySelector('p').hidden=!!videoId;
+ if(videoId){
+ const frame=document.createElement('iframe');
+ frame.title=title;frame.allowFullscreen=true;frame.allow='autoplay; fullscreen; picture-in-picture';
+ frame.src='https://drive.google.com/file/d/'+videoId+'/preview';
+ modal.append(frame);
+ }
+ modal.showModal()
+ };
  row.append(btn);
  }
+ modal.addEventListener('close',()=>modal.querySelector('iframe')?.remove());
  modal.querySelector('button').onclick=()=>modal.close();
  function sync(){prev.disabled=row.scrollLeft<2;next.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-2}
  [prev,next].forEach((btn,i)=>btn.onclick=()=>row.scrollBy({left:(i?1:-1)*(row.firstElementChild.offsetWidth+16),behavior:'smooth'}));
