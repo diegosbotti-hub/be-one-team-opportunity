@@ -193,7 +193,7 @@ body.be-call .hero__visual-shadow{background:linear-gradient(0deg,#061f18f5,tran
     </div>
     <div class="bt-row" tabindex="0" aria-label="Testimonianze video"></div>
     <p class="bt-note" tabindex="0" dir="ltr">Le testimonianze raccontano esperienze personali e non rappresentano necessariamente i risultati tipici. Non ci sono garanzie di guadagno. Il successo richiede impegno, competenze e dedizione. Per conoscere i guadagni tipici dei Distributori Indipendenti Herbalife consulta https://www.herbalife.com/content/dam/global-reusable-assets/documents/pd-statement-typical-distributor-earnings-it-it.pdf</p>
-    <dialog><button type="button" aria-label="Chiudi anteprima">×</button><h3></h3><p>Qui potrai guardare la testimonianza senza uscire dalla pagina.</p></dialog>
+    <dialog><button type="button" aria-label="Chiudi video">×</button><h3></h3><p>Qui potrai guardare la testimonianza senza uscire dalla pagina.</p></dialog>
   </div>
 </section>
 <style>
@@ -235,7 +235,7 @@ body.be-call .hero__visual-shadow{background:linear-gradient(0deg,#061f18f5,tran
 <script>
 (()=>{
  const params=new URLSearchParams(location.search);
- if(params.get('anteprima')!=='storie'||params.has('ref')||location.pathname!=='/')return;
+ if(params.has('ref')||!['/','/index.html'].includes(location.pathname))return;
  const root=document.getElementById('storie-team'), row=root.querySelector('.bt-row'), modal=root.querySelector('dialog');
  const [prev,next]=root.querySelectorAll('.bt-nav button');
  const stories=[
