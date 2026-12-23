@@ -165,8 +165,8 @@
 
   <section id="storie-team" hidden aria-labelledby="titolo-storie">
   <div class="wrap">
-    <div class="bt-top"><div><span class="section__num">LE STORIE DEL TEAM</span>
-      <h2 id="titolo-storie">COME ABBIAMO <em>INIZIATO</em></h2></div>
+    <div class="bt-top"><div><span class="section__num">AVEVANO GIÀ UN LAVORO. PROPRIO COME TE.</span>
+      <h2 id="titolo-storie">PERCHÉ HANNO SCELTO DI<br> <em>FARE QUALCOSA IN PIÙ?</em></h2></div>
       <div class="bt-nav"><button type="button" aria-label="Storia precedente">←</button><button type="button" aria-label="Storia successiva">→</button></div>
     </div>
     <div class="bt-row" tabindex="0" aria-label="Testimonianze video"></div>
@@ -178,6 +178,7 @@
 #storie-team[hidden]{display:none}
 #storie-team{background:var(--pale);padding:clamp(34px,4vw,70px) 0;scroll-margin-top:90px}
 #storie-team .bt-top,#storie-team .bt-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#storie-team .bt-top>div:first-child{min-width:0}#storie-team .section__num{white-space:normal;line-height:1.45} @media(max-width:720px){#storie-team .bt-top{flex-wrap:wrap}#storie-team .bt-nav{margin-left:auto}} 
 #storie-team h2{font-size:clamp(26px,3.7vw,56px);line-height:1.04;margin-top:12px}
 #storie-team h2 em{color:var(--green);font-style:normal}
 #storie-team button{cursor:pointer;color:var(--deep);background:white;border:1px solid var(--hair);font:inherit}
