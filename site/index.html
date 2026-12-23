@@ -140,7 +140,14 @@ body.be-call .hero__visual-shadow{background:linear-gradient(0deg,#061f18f5,tran
 .be-call .hero h1{font-size:clamp(34px,4.1vw,64px);line-height:1.04;text-wrap:balance}
 .be-call .hero__intro{margin-top:16px;max-width:60ch;font-size:clamp(16px,1.2vw,19px);line-height:1.5}
 .be-call .be-actions,.be-call .be-bridge{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:23px}
-.be-call .be-bridge{border-top:1px solid #b9d1c1;padding-top:24px;justify-content:space-between}
+.be-call .be-bridge{border-top:1px solid #ffffff55;padding-top:26px;margin-top:32px;justify-content:space-between}
+.be-call #credibilita .be-bridge .be-action{background:#063627;border:1px solid #fff;color:#fff!important}
+.be-call #credibilita .be-bridge .be-action:hover{background:#146347}
+.be-call .be-method{background:#eaf4ea;padding:clamp(36px,4.2vw,66px) 0}
+.be-call .be-method .be-method-intro{font-size:12px;line-height:1.55;letter-spacing:.11em;font-weight:800;color:#16543c}
+.be-call .be-method h2{margin:14px 0;font-size:clamp(28px,3.8vw,56px);line-height:1.07;text-wrap:balance}
+.be-call .be-method h2 em{font-style:normal;color:#11683d}
+.be-call .be-method p:last-child{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:#294d3c;max-width:70ch}
 .be-call .be-bridge h3{font-size:clamp(22px,2.1vw,31px);line-height:1.15;letter-spacing:-.03em}
 .be-call .be-action,.be-call #contactWhatsapp{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#07583d;color:white!important;border-radius:28px;padding:15px 22px;text-decoration:none;font-size:16px;font-weight:750;line-height:1.32;text-align:center}
 .be-call .be-action:hover,.be-call #contactWhatsapp:hover{background:#093629}
@@ -530,7 +537,21 @@ body.be-call .hero__visual-shadow{background:linear-gradient(0deg,#061f18f5,tran
     <p class="hero__intro">Con BE ONE TEAM puoi affiancare al tuo lavoro un’attività di vendita diretta come distributore indipendente Herbalife. Ti affianco nei primi colloqui, dalla proposta dei prodotti al ricontatto dei clienti.</p>
     <p class="hero__intro"><strong>Partiamo da dove sei oggi, dal tempo che hai e da ciò che vuoi ottenere.</strong></p>
     <div class="be-actions"><a class="be-action" href="#opportunita">Cosa faremo in videocall ↓</a><a class="be-tech" href="#strumenti">Scopri le tecnologie ↓</a></div>`;
-  el('#storie-team .bt-note').insertAdjacentHTML('afterend','<div class="be-bridge"><h3>E tu, cosa vorresti cambiare nei prossimi 12 mesi?</h3><a class="be-action" href="#contatti">Parliamone in videocall ↓</a></div>');
+  const evidence=el('#credibilita');
+  el('#storie-team').after(evidence);
+  ['#credibilita','#limiti','#sistema','#strumenti'].forEach((selector,i)=>{
+    const label=el(selector+' .section__num');
+    label.textContent=label.textContent.replace(/^0[1-4] /,'0'+(i+1)+' ');
+  });
+  el('#credibilita > .wrap').insertAdjacentHTML('beforeend','<div class="be-bridge"><h3>E tu, cosa vorresti cambiare nei prossimi 12 mesi?</h3><a class="be-action" href="#contatti">Parliamone in videocall ↓</a></div>');
+  evidence.insertAdjacentHTML('afterend',`
+    <section class="be-method" aria-labelledby="be-method-title">
+      <div class="wrap">
+        <p class="be-method-intro">FIN QUI HAI VISTO LE PERSONE, LE ESPERIENZE E GLI INVESTIMENTI.</p>
+        <h2 id="be-method-title">MA COME FUNZIONA TUTTO QUESTO <em>NELLA PRATICA?</em></h2>
+        <p>Scopri il metodo, gli strumenti e le tecnologie che avrai a disposizione per sviluppare la tua attività.</p>
+      </div>
+    </section>`);
   el('#opportunita .section__num').textContent='07 / VIDEOCALL CONOSCITIVA CON DIEGOS BOTTI';
   el('#paths-title').innerHTML='PARTIAMO DA TE.<br><em>COME POTRESTI INIZIARE?</em>';
   const topics=[
