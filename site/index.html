@@ -143,6 +143,10 @@ body.be-call .hero__visual-shadow{background:linear-gradient(0deg,#061f18f5,tran
 .be-call .be-bridge{border-top:1px solid #ffffff55;padding-top:26px;margin-top:32px;justify-content:space-between}
 .be-call #credibilita .be-bridge .be-action{background:#063627;border:1px solid #fff;color:#fff!important}
 .be-call #credibilita .be-bridge .be-action:hover{background:#146347}
+.be-call #limiti .be-shift{margin-top:clamp(24px,3vw,40px);padding-left:clamp(14px,1.8vw,26px);border-left:4px solid #22804c}
+.be-call #limiti .be-shift h3{font-size:clamp(23px,2.55vw,38px);line-height:1.13;color:#122925;letter-spacing:-.04em;text-wrap:balance}
+.be-call #limiti .be-shift em{display:block;color:#12693d;font-style:normal}
+.be-call #limiti .be-shift p{font-size:clamp(16px,1.23vw,18px);line-height:1.55;color:#354f43;max-width:85ch;margin-top:12px}
 .be-call .be-method{background:#eaf4ea;padding:clamp(36px,4.2vw,66px) 0}
 .be-call .be-method .be-method-intro{font-size:12px;line-height:1.55;letter-spacing:.11em;font-weight:800;color:#16543c}
 .be-call .be-method h2{margin:14px 0;font-size:clamp(28px,3.8vw,56px);line-height:1.07;text-wrap:balance}
@@ -537,6 +541,15 @@ body.be-call .hero__visual-shadow{background:linear-gradient(0deg,#061f18f5,tran
     <p class="hero__intro">Con BE ONE TEAM puoi affiancare al tuo lavoro un’attività di vendita diretta come distributore indipendente Herbalife. Ti affianco nei primi colloqui, dalla proposta dei prodotti al ricontatto dei clienti.</p>
     <p class="hero__intro"><strong>Partiamo da dove sei oggi, dal tempo che hai e da ciò che vuoi ottenere.</strong></p>
     <div class="be-actions"><a class="be-action" href="#opportunita">Cosa faremo in videocall ↓</a><a class="be-tech" href="#strumenti">Scopri le tecnologie ↓</a></div>`;
+  const shift=el('section.pivot');
+  if(shift && el('#limiti > .wrap')){
+    const conclusion=document.createElement('div');
+    conclusion.className='be-shift';
+    conclusion.innerHTML=`<h3 id="pivot-title">PASSA DA UN’ATTIVITÀ CHE DIPENDE DAL TUO TEMPO <em>A UN BUSINESS CHE PUÒ CRESCERE OLTRE TE.</em></h3>
+      <p>Gli strumenti digitali ti aiutano a seguire i clienti anche a distanza. Con un metodo condiviso, i collaboratori possono gestire in autonomia i primi colloqui e i ricontatti.</p>`;
+    shift.remove();
+    el('#limiti > .wrap').append(conclusion);
+  }
   const evidence=el('#credibilita');
   el('#storie-team').after(evidence);
   ['#credibilita','#limiti','#sistema','#strumenti'].forEach((selector,i)=>{
