@@ -162,6 +162,24 @@ body.be-call .hero__visual-shadow{background:linear-gradient(0deg,#061f18f5,tran
 .be-call #contactPhone{display:none}
 .be-call #contactNumber{display:block;color:#365646!important}
 @media(max-width:600px){.be-call .be-actions{flex-direction:column;align-items:flex-start}.be-call .be-action{width:100%}.be-call .be-tech{align-self:center}.be-call .hero h1{font-size:clamp(29px,8.6vw,43px)}.be-call .contact__ref{padding:21px}.be-call #contactWhatsapp{padding:14px 12px;width:100%}}
+.be-call #modello-business,.be-call #team,.be-call #contatti{padding-block:clamp(34px,4.2vw,68px);scroll-margin-top:100px}
+.be-call #modello-business{background:#fff}
+.be-call #leaderProfile .be-signature{font-size:clamp(23px,2.1vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.035em;color:#104b34;margin:22px 0 8px}
+.be-call #leaderProfile .organization__profile-info>p:not(.be-signature){line-height:1.58;color:#324d43;max-width:62ch}
+.be-call #scale-title,.be-call #org-title,.be-call #contact-title{font-size:clamp(30px,3.55vw,54px);line-height:1.04;letter-spacing:-.045em;overflow-wrap:break-word}
+.be-call #team .organization__bottom[hidden]{display:none}
+.be-call #team .organization__feature{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(20px,4vw,60px);align-items:center}
+.be-call #team .organization__intro{display:block;width:auto;max-width:none}
+.be-call #team .organization__copy{margin-top:16px;max-width:54ch}
+.be-call #team .organization__copy p{font-size:16px;line-height:1.6;color:#324d43}
+.be-call #team .be-figures{min-width:0}
+.be-call #team .be-figures>p{font-size:13px;line-height:1.5;color:#42594e;margin:10px 0 0}
+.be-call #team .organization__stats .organization__stat-offices{display:block}
+.be-call #team .organization__stat-offices dl{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.be-call #contatti .contact__grid>div:first-child>p{font-size:16px;line-height:1.58;margin-top:16px;max-width:60ch}
+.be-call #contactNumber a{font-size:17px;font-weight:700;color:#125538;text-underline-offset:4px}
+.be-call #contactWhatsapp{width:100%;border-radius:14px}
+@media(max-width:940px){.be-call #team .organization__feature,.be-call #contatti .contact__grid,.be-call #leaderProfile{grid-template-columns:minmax(0,1fr);gap:24px}.be-call #team .organization__copy{max-width:none}}
 </style>
 </head>
 <body>
@@ -565,24 +583,53 @@ body.be-call .hero__visual-shadow{background:linear-gradient(0deg,#061f18f5,tran
         <p>Scopri il metodo, gli strumenti e le tecnologie che avrai a disposizione per sviluppare la tua attività.</p>
       </div>
     </section>`);
-  el('#opportunita .section__num').textContent='07 / VIDEOCALL CONOSCITIVA CON DIEGOS BOTTI';
-  el('#paths-title').innerHTML='PARTIAMO DA TE.<br><em>COME POTRESTI INIZIARE?</em>';
-  const topics=[
-    ['01 / OBIETTIVI','COSA VUOI OTTENERE?','Mi racconti cosa fai oggi e quale risultato vorresti raggiungere nei prossimi 12 mesi.'],
-    ['02 / MOTIVAZIONI','PERCHÉ PROPRIO ADESSO?','Parliamo di cosa ti motiva, di cosa vorresti cambiare e degli impegni che vuoi rispettare.'],
-    ['03 / PRIMI PASSI','DA DOVE SI COMINCIA?','Ti spiego come si trovano e si seguono i primi clienti, quali costi considerare e come funzionano i compensi. Valutiamo insieme un primo passo realistico.']
-  ];
-  el('.paths__grid').innerHTML=topics.map(([label,title,copy])=>'<article><span>'+label+'</span><h3>'+title+'</h3><p>'+copy+'</p></article>').join('');
-  el('#contact-title').innerHTML='QUANDO TI È COMODO<br><em>PARLARNE?</em>';
-  el('#contact-title + p').textContent='Scrivimi su WhatsApp e proponimi un giorno e un orario. Ci accordiamo insieme per la videocall.';
-  el('.contact__ref-label').textContent='LA TUA VIDEOCALL CON';
-  el('#contactWhatsapp').innerHTML='Concordiamo la videocall su WhatsApp <span aria-hidden="true">↗</span>';
-  el('.contact__actions').insertAdjacentHTML('afterend','<p class="be-help">Si apre WhatsApp con un messaggio già pronto. Decidi tu se inviarlo.</p>');
+  const profile=el('#leaderProfile');
+  const mentor=el('#modello-business > .wrap');
+  mentor.className='wrap organization__about';
+  mentor.replaceChildren(profile);
+  const info=profile.querySelector('.organization__profile-info');
+  info.innerHTML=`
+    <span class="section__num">05 / CHI TI AFFIANCA</span>
+    <h2 id="scale-title">I PRIMI COLLOQUI<br><em>LI FACCIAMO INSIEME.</em></h2>
+    <p class="be-signature">Diegos Botti</p>
+    <p>Ho 17 anni di esperienza nel marketing e nello sviluppo commerciale. Da 12 anni mi occupo di benessere e dal 2016 sviluppo la mia rete di distributori indipendenti Herbalife.</p>
+    <p>Prima di incontrare un cliente, prepariamo insieme le domande da fargli. Durante il colloquio ti mostro come capire cosa cerca e come presentare una proposta adatta. Dopo, decidiamo quando e come ricontattarlo.</p>`;
+  el('#diegoVideo figcaption').innerHTML='La mia storia sul canale ufficiale Herbalife · <a href="https://youtu.be/fyN9wLT_xPg" target="_blank" rel="noopener noreferrer">Guarda su YouTube ↗</a>';
+  el('#team .organization__bottom').hidden=true;
+  const team=el('#team .organization__intro');
+  team.innerHTML=`
+    <div class="organization__headline"><span class="section__num">06 / BE ONE TEAM</span><h2 id="org-title">LA SQUADRA<br><em>CON CUI LAVORI</em></h2></div>
+    <div class="organization__copy"><p>In BE ONE TEAM puoi confrontarti con altri distributori sui casi che incontri, dalla prima proposta alle domande dei clienti. Se vorrai formare una squadra, ti mostrerò come affiancare a tua volta i primi collaboratori.</p></div>`;
+  const stats=el('#team .organization__stats');
+  stats.children[1].querySelector('strong + span').textContent='fatturato medio annuo del team';
+  const panel=document.createElement('div');
+  panel.className='be-figures';
+  stats.replaceWith(panel);
+  panel.append(stats);
+  panel.insertAdjacentHTML('beforeend','<p>Il fatturato complessivo del team non indica quanto guadagna un singolo distributore.</p>');
+  const call=el('#contatti');
+  const wrapper=document.createElement('div');
+  wrapper.id='opportunita';
+  el('section#opportunita').replaceWith(wrapper);
+  wrapper.append(call);
+  el('.contact__grid > div:first-child').innerHTML=`
+    <span class="contact__overline">07 / VIDEOCALL CONOSCITIVA</span>
+    <h2 id="contact-title">COME POTRESTI <br>INIZIARE TU?</h2>
+    <p>Partiamo dalla tua settimana tipo. Mi racconti cosa vorresti ottenere nei prossimi 12 mesi, perché è importante per te e quanto tempo puoi dedicare all’attività.</p>
+    <p>Ti spiego come funziona la vendita diretta Herbalife, quali costi considerare e come si calcolano i compensi. Alla fine valutiamo insieme se ha senso iniziare e quale potrebbe essere il tuo primo passo.</p>`;
+  el('.contact__ref-label').textContent='PARLIAMONE DIRETTAMENTE';
+  el('#contactWhatsapp').innerHTML='Fissiamo la videocall su WhatsApp <span aria-hidden="true">↗</span>';
+  el('.contact__actions').insertAdjacentHTML('afterend','<p class="be-help">Scrivimi quando sei disponibile. Ti rispondo personalmente per concordare giorno e ora.</p>');
+  const number=el('#contactNumber');
+  const phone=document.createElement('a');
+  phone.href='tel:+393476262757';
+  phone.textContent=number.textContent;
+  number.replaceChildren(phone);
   document.addEventListener('DOMContentLoaded',()=>{
     const link=el('#contactWhatsapp');
     if(link.hidden)return;
     const url=new URL(link.href);
-    url.searchParams.set('text','Ciao Diegos, ho visto la pagina di BE ONE TEAM. Vorrei fissare una videocall per raccontarti cosa sto cercando e capire come potrei iniziare. Quando sei disponibile?');
+    url.searchParams.set('text','Ciao Diegos, mi piacerebbe capire come affiancare questa attività al mio lavoro. Quando possiamo fare una videocall?');
     link.href=url.href;
   },{once:true});
 })();
