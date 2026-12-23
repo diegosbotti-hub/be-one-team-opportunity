@@ -163,6 +163,73 @@
     <p>Il cliente non cerca soltanto una soluzione immediata. Vuole un sistema personalizzato, accessibile e sostenibile, che lo accompagni passo dopo passo, gli permetta di misurare i progressi e lo aiuti a mantenere i risultati raggiunti. <strong>È per questo che è disposto a investire: non per una singola prestazione, ma per un sistema che risponde concretamente alle sue esigenze e lo segue nel tempo.</strong></p>
   </div></section>
 
+  <section id="storie-team" hidden aria-labelledby="titolo-storie">
+  <div class="wrap">
+    <div class="bt-top"><div><span class="section__num">LE STORIE DEL TEAM</span>
+      <h2 id="titolo-storie">COME ABBIAMO <em>INIZIATO</em></h2></div>
+      <div class="bt-nav"><button type="button" aria-label="Storia precedente">←</button><button type="button" aria-label="Storia successiva">→</button></div>
+    </div>
+    <div class="bt-row" tabindex="0" aria-label="Testimonianze video"></div>
+    <p class="bt-note">Anteprima grafica · Titoli di esempio e copertine provvisorie. Video da collegare.</p>
+    <dialog><button type="button" aria-label="Chiudi anteprima">×</button><h3></h3><p>Qui potrai guardare la testimonianza senza uscire dalla pagina.</p></dialog>
+  </div>
+</section>
+<style>
+#storie-team[hidden]{display:none}
+#storie-team{background:var(--pale);padding:clamp(34px,4vw,70px) 0;scroll-margin-top:90px}
+#storie-team .bt-top,#storie-team .bt-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#storie-team h2{font-size:clamp(26px,3.7vw,56px);line-height:1.04;margin-top:12px}
+#storie-team h2 em{color:var(--green);font-style:normal}
+#storie-team button{cursor:pointer;color:var(--deep);background:white;border:1px solid var(--hair);font:inherit}
+#storie-team .bt-nav button,#storie-team dialog button{width:42px;height:42px;border-radius:50%;font-size:22px;padding:0}
+#storie-team button:disabled{opacity:.4;cursor:default}
+#storie-team .bt-row{display:flex;gap:16px;scroll-snap-type:x mandatory;overflow-x:auto;scrollbar-width:none;margin:24px 0 14px}
+#storie-team .bt-row button{flex:0 0 28%;padding:8px;border-radius:20px;scroll-snap-align:start;text-align:left;display:flex;flex-direction:column}
+#storie-team .bt-row button:focus-visible{outline-offset:-4px}
+#storie-team .bt-row b{padding:14px 9px 10px;font-size:clamp(17px,1.4vw,22px);line-height:1.22;letter-spacing:-.03em}
+#storie-team .bt-cover{display:grid;place-items:center;position:relative;overflow:hidden;width:100%;aspect-ratio:4/5;border-radius:14px;background:linear-gradient(125deg,#fff7,transparent),var(--tone)}
+#storie-team .bt-cover:before,#storie-team .bt-cover:after{content:"";position:absolute;background:var(--shade);border-radius:50%}
+#storie-team .bt-cover:before{width:37%;height:39%;top:14%;box-shadow:0 24px 0 -12px var(--shade)}
+#storie-team .bt-row button:nth-child(odd) .bt-cover:before{border-radius:50% 50% 18% 18%;height:48%;width:43%}
+#storie-team .bt-cover:after{width:96%;height:72%;top:54%}
+#storie-team i{display:grid;place-items:center;background:white;border-radius:50%;width:56px;height:56px;z-index:1;box-shadow:0 3px 20px #0002}
+#storie-team i:before{content:"";border:10px solid transparent;border-left:16px solid var(--deep);margin-left:13px}
+#storie-team button:hover i{background:var(--lime)}
+#storie-team .bt-note{font-size:14px;color:var(--gray)}
+#storie-team dialog{margin:auto;border:0;border-radius:20px;padding:28px;max-width:min(420px,90vw);color:var(--deep)}
+#storie-team dialog button{display:block;margin:0 0 15px auto}
+#storie-team dialog p{margin-top:12px;line-height:1.5}
+#storie-team dialog::backdrop{background:#10271fcc}
+@media(max-width:850px){#storie-team .bt-row button{flex-basis:43%}}
+@media(max-width:560px){#storie-team .bt-row button{flex-basis:76%}#storie-team .bt-nav{gap:4px}#storie-team .bt-nav button{width:36px;height:36px}}
+</style>
+<script>
+(()=>{
+ const params=new URLSearchParams(location.search);
+ if(params.get('anteprima')!=='storie'||params.has('ref')||location.pathname!=='/')return;
+ const root=document.getElementById('storie-team'), row=root.querySelector('.bt-row'), modal=root.querySelector('dialog');
+ const [prev,next]=root.querySelectorAll('.bt-nav button');
+ const stories=[
+ ['Come mi organizzo dopo il lavoro','#abc8b6','#47745e'],
+ ['Il mio primo incontro con un cliente','#e4cbb1','#97694f'],
+ ['Come concilio attività e famiglia','#bacfd7','#476878'],
+ ['Chi mi ha aiutato all’inizio','#d8d6ac','#858451'],
+ ['Cosa avrei voluto sapere prima','#dabbb2','#91685f']];
+ for(const [title,tone,shade] of stories){
+ const btn=document.createElement('button');btn.type='button';
+ btn.style.setProperty('--tone',tone);btn.style.setProperty('--shade',shade);
+ btn.innerHTML='<span class="bt-cover" aria-hidden="true"><i></i></span><b></b>';
+ btn.querySelector('b').textContent=title;
+ btn.onclick=()=>{modal.querySelector('h3').textContent=title;modal.showModal()};
+ row.append(btn);
+ }
+ modal.querySelector('button').onclick=()=>modal.close();
+ function sync(){prev.disabled=row.scrollLeft<2;next.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-2}
+ [prev,next].forEach((btn,i)=>btn.onclick=()=>row.scrollBy({left:(i?1:-1)*(row.firstElementChild.offsetWidth+16),behavior:'smooth'}));
+ root.hidden=false;row.addEventListener('scroll',sync);window.addEventListener('resize',sync);sync();
+})();
+</script>
+
   <section class="limits section" id="limiti" aria-labelledby="limits-title"><div class="wrap">
     <div class="section__heading"><span class="section__num">01 / IL MODELLO TRADIZIONALE</span><h2 id="limits-title">QUANTO TI COSTANO<br><em>I LIMITI DEL TUO BUSINESS?</em></h2><p>Cinque limiti strutturali che possono frenare anche un ottimo professionista.</p></div>
     <div class="limit-grid">
