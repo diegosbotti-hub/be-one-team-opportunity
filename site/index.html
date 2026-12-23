@@ -216,12 +216,12 @@
  const root=document.getElementById('storie-team'), row=root.querySelector('.bt-row'), modal=root.querySelector('dialog');
  const [prev,next]=root.querySelectorAll('.bt-nav button');
  const stories=[
- ['Ciccio · Ex calciatore','#abc8b6','#47745e','18488rZgBsAf7SG5ORcZZ8J19j8cBZvlg'],
- ['Barbara · Ex manager di centri fitness','#e4cbb1','#97694f','1Q9vDVgAIGZhPw7JWkZXJhKLejPqG9gDp'],
- ['Luca','#bacfd7','#476878','1_NbGHFP4U5noxqZaDb5eYw816NigkFGB'],
- ['Kevin · Ex commesso','#d8d6ac','#858451','1ANpQvWYrzTIgZKGAUaPN6gFQWXew4HJl'],
- ['Alex · Ex atleta olimpico','#dabbb2','#91685f','17NuQ5fuealOtwOjBq6Pgse6VOCapH4yz']];
- for(const [title,tone,shade,videoId] of stories){
+ ['Alex · Ex atleta olimpico','#dabbb2','#91685f','17NuQ5fuealOtwOjBq6Pgse6VOCapH4yz','assets/storia-alex.webp'],
+ ['Ciccio · Ex calciatore','#abc8b6','#47745e','18488rZgBsAf7SG5ORcZZ8J19j8cBZvlg','assets/storia-ciccio.webp'],
+ ['Barbara · Ex manager di centri fitness','#e4cbb1','#97694f','1Q9vDVgAIGZhPw7JWkZXJhKLejPqG9gDp','assets/storia-barbara.webp'],
+ ['Luca','#bacfd7','#476878','1_NbGHFP4U5noxqZaDb5eYw816NigkFGB','assets/storia-luca.webp'],
+ ['Kevin · Ex commesso','#d8d6ac','#858451','1ANpQvWYrzTIgZKGAUaPN6gFQWXew4HJl','assets/storia-kevin.webp']];
+ for(const [title,tone,shade,videoId,poster] of stories){
  const btn=document.createElement('button');btn.type='button';
  btn.style.setProperty('--tone',tone);btn.style.setProperty('--shade',shade);
  btn.innerHTML='<span class="bt-cover" aria-hidden="true"><i></i></span><b></b>';
@@ -229,7 +229,7 @@
  if(videoId){
  const cover=new Image();cover.alt='';cover.referrerPolicy='no-referrer';
  cover.onload=()=>btn.querySelector('.bt-cover').prepend(cover);
- cover.src='https://lh3.googleusercontent.com/d/'+videoId+'=w720';
+ cover.src=poster;
  }
  btn.onclick=()=>{
  modal.querySelector('h3').textContent=title;
